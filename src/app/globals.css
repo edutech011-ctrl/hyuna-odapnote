@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background-color: #fffef0;
+}
+
+/* 데이지 패턴 배경 */
+.bg-daisy-pattern {
+  background-color: #fffef0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg opacity='0.07'%3E%3Cellipse cx='60' cy='28' rx='8' ry='17' fill='%23FFD700'/%3E%3Cellipse cx='60' cy='92' rx='8' ry='17' fill='%23FFD700'/%3E%3Cellipse cx='28' cy='60' rx='17' ry='8' fill='%23FFD700'/%3E%3Cellipse cx='92' cy='60' rx='17' ry='8' fill='%23FFD700'/%3E%3Cellipse cx='37' cy='37' rx='8' ry='17' fill='%23FFD700' transform='rotate(45 37 37)'/%3E%3Cellipse cx='83' cy='37' rx='8' ry='17' fill='%23FFD700' transform='rotate(-45 83 37)'/%3E%3Cellipse cx='37' cy='83' rx='8' ry='17' fill='%23FFD700' transform='rotate(-45 37 83)'/%3E%3Cellipse cx='83' cy='83' rx='8' ry='17' fill='%23FFD700' transform='rotate(45 83 83)'/%3E%3Ccircle cx='60' cy='60' r='16' fill='%23FBBF24'/%3E%3Ccircle cx='60' cy='60' r='10' fill='%23F59E0B'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-3xl shadow-md p-6 border border-yellow-100;
+  }
+
+  .btn-subject {
+    @apply px-5 py-3 rounded-2xl font-bold text-sm transition-all duration-200 border-2 hover:scale-105 active:scale-95;
+  }
+
+  .btn-count {
+    @apply w-14 h-14 rounded-full font-bold text-base transition-all duration-200 border-2 hover:scale-110 active:scale-95;
+  }
+
+  .section-title {
+    @apply text-lg font-bold text-green-700 mb-4 flex items-center gap-2;
+  }
+
+  .tag-badge {
+    @apply inline-block bg-yellow-100 text-yellow-800 text-xs font-medium px-3 py-1 rounded-full border border-yellow-200;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.45s ease-out;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin 1.5s linear infinite;
+}
